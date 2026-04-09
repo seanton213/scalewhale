@@ -1,0 +1,23 @@
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: scalewhale
+spec:
+  podSelector:
+    matchLabels:
+      app: scalewhale
+  policyTypes:
+    - Ingress
+    - Egress
+  ingress:
+    # Accept traffic on port 8080 from anywhere within the cluster
+    # (ingress controller, Prometheus scrape, internal callers).
+    - ports:
+        - port: 8080
+  egress:
+    # DNS only. scalewhale has no upstream dependencies.
+    - ports:
+        - port: 53
+          protocol: UDP
+        - port: 53
+          protocol: TCP

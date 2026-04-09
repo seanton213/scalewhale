@@ -1,0 +1,14 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+
+resources:
+  - ../../base
+  - hpa.yaml
+
+namePrefix: ""
+namespace: default
+
+# Use the locally loaded image (no registry needed for kind demo).
+images:
+  - name: scalewhale:dev
+    newTag: dev

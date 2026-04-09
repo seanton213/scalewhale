@@ -1,0 +1,6 @@
+apiVersion: v2
+name: scalewhale
+description: CPU-bound dummy service for demonstrating Kubernetes HPA autoscaling.
+type: application
+version: 0.1.0
+appVersion: "0.1.0"

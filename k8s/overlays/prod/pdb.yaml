@@ -1,0 +1,11 @@
+apiVersion: policy/v1
+kind: PodDisruptionBudget
+metadata:
+  name: scalewhale
+spec:
+  # Always keep at least one pod up during voluntary disruptions (rolling
+  # updates, node drains). Works correctly when minReplicas >= 2.
+  minAvailable: 1
+  selector:
+    matchLabels:
+      app: scalewhale

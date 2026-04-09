@@ -1,0 +1,20 @@
+# IDE
+.idea/
+.vscode/
+*.iml
+
+# Go
+app/scalewhale
+app/*.test
+app/*.out
+
+# Docker
+*.tar
+
+# OS
+.DS_Store
+Thumbs.db
+
+# k6 results
+load-test/results/
+*.json.gz

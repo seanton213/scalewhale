@@ -1,0 +1,23 @@
+apiVersion: autoscaling/v2
+kind: HorizontalPodAutoscaler
+metadata:
+  name: scalewhale
+spec:
+  scaleTargetRef:
+    apiVersion: apps/v1
+    kind: Deployment
+    name: scalewhale
+  minReplicas: 1
+  maxReplicas: 5
+  metrics:
+    - type: Resource
+      resource:
+        name: cpu
+        target:
+          type: Utilization
+          # Low threshold so the k6 load test visibly triggers scale-up.
+          averageUtilization: 50
+  behavior:
+    scaleDown:
+      # Short window for a snappy demo; prod uses 300s.
+      stabilizationWindowSeconds: 60
